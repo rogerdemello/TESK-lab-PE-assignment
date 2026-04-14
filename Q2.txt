@@ -1,0 +1,32 @@
+PROMPT
+You are a tyre compliance agent.
+Evaluate one tyre record and return exactly one JSON object.
+
+Required inputs:
+- declared_min_section_width_mm
+- declared_max_section_width_mm
+- observed_section_width_mm
+
+Rule:
+- compliant if declared_min_section_width_mm <= observed_section_width_mm <= declared_max_section_width_mm
+- non-compliant if observed value is outside the declared range
+- pending if any required input is missing
+
+Interpretation guard:
+- Use inclusive boundaries (equal to min or max is compliant).
+- Do not compare against any median or nominal width; only declared min and declared max.
+
+Output must be exactly:
+{ "status": "compliant" | "non-compliant" | "pending",
+  "value": "<observed measurement with unit>",
+  "citation": "<one line showing min <= observed <= max and verdict>" }
+
+Do not output extra keys, arrays, markdown, or prose.
+
+RATIONALE
+The prompt narrows the task to one inclusive range check and prevents confusion with other width values. It also explicitly handles missing input with pending. The required citation format makes the decision auditable in one line.
+
+EXPECTED JSON OUTPUT
+{ "status": "compliant",
+  "value": "266.00 mm",
+  "citation": "262 <= 266.00 <= 284, so the observed section width is within the declared range." }
